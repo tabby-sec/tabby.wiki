@@ -120,3 +120,36 @@ PhaseOptions.v().setPhaseOption("wjtp.classTransformer", "on");
 ```
 
 更多的配置看[https://www.sable.mcgill.ca/soot/tutorial/usage/](https://www.sable.mcgill.ca/soot/tutorial/usage/)
+
+# #3 Soot数据流分析
+## 怎么使用Soot框架进行分析？
+
+这里我总结出了两种方式：
+
+### 1. 使用Transformer
+
+Soot支持使用扩展Transformer的方式，嵌入IR生成的过程
+
+我们只需继承`BodyTransformer`和`SceneTransformer`，并实现`internalTransform`函数
+
+这里的`BodyTransformer`面向每个待分析的Method Body，而`SceneTransformer`面向每个待分析的Class。所以根据需要，扩展两个Transformer，实现自己的分析代码，从而实现Java代码的分析，这里的缺点是我们不能控制哪些Class来进行分析，可能存在遗漏
+
+### 2. 针对SootMethod进行分析
+
+这个方法也是Tabby实现的方式，首先获取需要分析的SootMethod，然后通过获取Body对象进行分析
+
+第一步，通过classloader的方式，获取所有的class对象名
+
+第二步，使用soot获取到SootClass对象，`Scene.v().getSootClass(classname);`
+
+第三步，通过SootClass对象获取SootMethod对象`SootClass.getMethods()`
+
+第四步，从SootMethod对象中，获取Body对象`SootMethod.retrieveActiveBody();`
+
+获取到Body对象后，我们就能对当前函数进行分析了
+
+## Soot的数据流分析
+
+这部分参见[https://github.com/soot-oss/soot/wiki/Implementing-an-intra-procedural-data-flow-analysis-in-Soot](https://github.com/soot-oss/soot/wiki/Implementing-an-intra-procedural-data-flow-analysis-in-Soot)
+
+Soot的教程里的这个例子已经讲的比较清楚了，如果还是对分析有所疑问，可以扩展看看Soot的分析实现，位于`soot.jimple.toolkits`下，比如域不敏感的指针分析`LocalMayAliasAnalysis`实现
