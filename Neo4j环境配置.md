@@ -1,0 +1,35 @@
+## #1 下载最新版Neo4j
+
+可以从官网下载相应的包，[Download](https://neo4j.com/download/)
+
+也可以尝试使用docker，Neo4j官方提供相应的docker，但根据实际测试，在性能上没有上面那种好。
+
+## #2 下载APOC插件
+
+下载Neo4j的APOC插件[apoc-4.2.0.0-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.0/apoc-4.2.0.0-all.jar). 当前已测试4.2.0.0版本，其他版本未测。
+
+## #3 新建Neo4j图数据库
+
+新建图数据库并设置密码为password，请勿修改为其他密码！
+
+## #4 配置新建的图数据库
+打开配置文件，添加以下配置
+```
+apoc.import.file.enabled=true
+apoc.import.file.use_neo4j_config=false
+
+```
+修改配置文件中的以下配置，这里的配置可以根据实际使用的机器进行修改
+我的环境用3G差不多就够用了
+```
+dbms.memory.heap.max_size=3G
+dbms.security.procedures.unrestricted=jwt.security.*,apoc.*
+```
+打开插件的目录，把下载的apoc插件的jar文件复制到该目录下
+
+## #5 检查配置是否完成
+启动图数据库并打开Neo4j Brower
+
+查询`CALL apoc.help('all')`
+
+
