@@ -1,0 +1,58 @@
+## #1 前置基础
+
+Tabby减少了在代码层面的人工检索，但仍然需要你有以下基础：
+
+- Java语言的基础，知道你想找的危险sink函数是什么！
+- 相关漏洞的基础，比如Java反序列化利用链的原理
+- Neo4j的[查询语法基础](https://neo4j.com/docs/cypher-manual/current/clauses/)
+
+## #2 功能介绍
+
+Tabby实现了将Jar文件转化为代码属性图的功能（类似codeql），你可以在生成的代码属性图中去寻找你想要的利用路径。
+
+这里可以用Tabby来完成：
+
+- Java反序列化利用链的查找
+- 符合特定条件的函数查找
+- 特定漏洞的利用路径查找
+- 其他，开动你的小脑瓜子，在源码层面探索未知问题！
+
+## #3 基础使用方法
+
+Tabby有以下几个参数配置：
+- --isJDKOnly 仅对当前运行的jre环境进行分析
+- --isJDKProcess 在处理目标jar文件时，同时添加当前jre环境进行分析
+- --excludeJDK 对于分析不依赖当前jre环境的jar文件时，排除当前jre环境的依赖
+- --isSaveOnly 仅做h2数据库内容导入Neo4j数据库的操作
+
+Java运行jar时的内存最大值配置，当前测试过的环境下6g可以完成大多数分析
+- -Xmx6g JVM配置最大内存6g
+
+举几个例子：
+#### 代码属性图生成
+
+1. 对cases/jars目录下的所有jar包进行分析，同时分析过程中添加当前运行jre环境
+```bash
+java -Xmx6g -jar target/tabby-0.0.1-SNAPSHOT.jar cases/jars --isJDKProcess
+```
+2. 对cases/jars目录下的所有jar包进行分析，但不分析当前的jre环境
+```bash
+java -Xmx6g -jar target/tabby-0.0.1-SNAPSHOT.jar cases/jars
+```
+3. 对cases/jars目录下的所有jar包进行分析，并且不使用当前的jre环境。这种情况仅适用于分析其他版本的jre依赖，所以需要在当前目标目录下添加目标jre环境rt.jar和jce.jar文件
+```bash
+java -Xmx6g -jar target/tabby-0.0.1-SNAPSHOT.jar cases/jars --excludeJDK
+```
+3. 仅分析当前的jre环境
+```bash
+java -Xmx6g -jar target/tabby-0.0.1-SNAPSHOT.jar --isJDKOnly
+```
+
+#### 代码属性图导入
+将当前生成的graphdb文件中的内容，导入到neo4j图数据库中
+```bash
+java -Xmx6g -jar target/tabby-0.0.1-SNAPSHOT.jar --isSaveOnly
+```
+
+## #4 使用案例分享
+
