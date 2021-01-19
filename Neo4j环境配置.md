@@ -40,4 +40,17 @@ dbms.security.procedures.unrestricted=jwt.security.*,apoc.*
 查询`CALL apoc.help('all')`
 ![check](https://github.com/wh1t3p1g/tabby/blob/master/doc/Xnip2021-01-19_18-05-41.jpg)
 
+## #6 图数据库优化
+
+为了加快导入/删除的速度，这里提前对节点进行索引建立
+```
+CREATE CONSTRAINT IF NOT EXISTS ON (c:Class) ASSERT c.ID IS UNIQUE;
+CREATE CONSTRAINT IF NOT EXISTS ON (m:Method) ASSERT m.ID IS UNIQUE;
+CREATE INDEX IF NOT EXISTS FOR (n:Class) ON (n.NAME);
+CREATE INDEX IF NOT EXISTS FOR (n1:Method) ON (n1.SIGNATURE,n1.SUB_SIGNATURE);
+:schema //查看表库
+:sysinfo //查看数据库信息
+```
+如果经过很多的导入/删除操作，图数据库占用了很多的硬盘存储，那么可以将原有的图数据库删除，重新按照上面的步骤新建图数据库。
+
 
