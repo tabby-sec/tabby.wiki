@@ -11,13 +11,13 @@
 ## #3 新建Neo4j图数据库
 
 新建图数据库并设置密码为password，请勿修改为其他密码！
+![set database](https://github.com/wh1t3p1g/tabby/blob/master/doc/Xnip2021-01-19_17-51-42.jpg)
 
 ## #4 配置新建的图数据库
 打开配置文件，添加以下配置
 ```
 apoc.import.file.enabled=true
 apoc.import.file.use_neo4j_config=false
-
 ```
 修改配置文件中的以下配置，这里的配置可以根据实际使用的机器进行修改
 我的环境用3G差不多就够用了
@@ -25,11 +25,19 @@ apoc.import.file.use_neo4j_config=false
 dbms.memory.heap.max_size=3G
 dbms.security.procedures.unrestricted=jwt.security.*,apoc.*
 ```
+
+![set settings](https://github.com/wh1t3p1g/tabby/blob/master/doc/Xnip2021-01-19_17-59-04.jpg)
+
 打开插件的目录，把下载的apoc插件的jar文件复制到该目录下
+
+![set plugin](https://github.com/wh1t3p1g/tabby/blob/master/doc/Xnip2021-01-19_17-59-25.jpg)
+
+![set plugin1](https://github.com/wh1t3p1g/tabby/blob/master/doc/Xnip2021-01-19_18-00-31.jpg)
 
 ## #5 检查配置是否完成
 启动图数据库并打开Neo4j Brower
 
 查询`CALL apoc.help('all')`
+![check](https://github.com/wh1t3p1g/tabby/blob/master/doc/Xnip2021-01-19_18-05-41.jpg)
 
 
