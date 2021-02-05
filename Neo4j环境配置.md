@@ -19,10 +19,11 @@
 apoc.import.file.enabled=true
 apoc.import.file.use_neo4j_config=false
 ```
-修改配置文件中的以下配置，这里的配置可以根据实际使用的机器进行修改
-我的环境用3G差不多就够用了
+修改配置文件中的以下配置，这里的配置可以根据实际使用的机器内存进行修改，以下配置是我16g内存下的配置
 ```
-dbms.memory.heap.max_size=3G
+dbms.memory.heap.initial_size=1G
+dbms.memory.heap.max_size=4G
+dbms.memory.pagecache.size=4G
 dbms.security.procedures.unrestricted=jwt.security.*,apoc.*
 ```
 
