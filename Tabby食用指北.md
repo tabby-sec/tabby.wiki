@@ -23,6 +23,7 @@ Tabby有以下几个参数配置：
 - --isJDKProcess 在处理目标jar文件时，同时添加当前jre环境进行分析，当前仅添加3个jar文件，如果需要分析全量的jdk依赖，则再添加--withAllJDK参数
 - --excludeJDK 对于分析不依赖当前jre环境的jar文件时，排除当前jre环境的依赖
 - --isSaveOnly 仅做cache数据导入Neo4j数据库的操作
+- --checkFatJar 针对类似springboot打包后的fatjar进行相应的classes/jar载入
 
 Java运行jar时的内存最大值配置，当前测试过的环境下6g可以完成4w多类的分析
 - -Xmx6g JVM配置最大内存6g
@@ -52,7 +53,13 @@ java -Xmx6g -jar target/tabby-0.0.1-SNAPSHOT.jar cases/jars --excludeJDK
 ```bash
 java -Xmx6g -jar target/tabby-0.0.1-SNAPSHOT.jar --isJDKOnly
 ```
+4. 针对fatjar进行分析
 
+```bash
+java -Xmx6g -jar target/tabby-0.0.1-SNAPSHOT.jar target.jar --checkFatJar
+# 连同JDK依赖进行分析
+java -Xmx6g -jar target/tabby-0.0.1-SNAPSHOT.jar target.jar --checkFatJar --isJDKProcess
+```
 #### 代码属性图导入
 将当前生成的graphdb文件中的内容，导入到neo4j图数据库中
 ```bash
