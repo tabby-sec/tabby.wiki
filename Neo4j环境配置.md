@@ -26,7 +26,7 @@ dbms.memory.heap.max_size=4G
 dbms.memory.pagecache.size=4G
 dbms.security.procedures.unrestricted=jwt.security.*,apoc.*
 ```
-
+另外，也可以通过官方的neo4j-admin来推荐配置内存大小，https://neo4j.com/docs/operations-manual/current/tools/neo4j-admin/neo4j-admin-memrec/
 ![set settings](https://github.com/wh1t3p1g/tabby/blob/master/doc/Xnip2021-01-19_17-59-04.jpg)
 
 打开插件的目录，把下载的apoc插件的jar文件复制到该目录下
