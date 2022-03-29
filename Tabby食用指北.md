@@ -18,6 +18,37 @@ Tabby实现了将Jar/War/Class文件转化为代码属性图的功能（类似co
 
 ## #3 基础使用方法
 
+### update
+1.1.1版本后采用配置文件的方式, 位于config/settings.properties
+```
+# 是否开启图数据生成
+tabby.build.enable                    = true
+# jdk settings 同之前的解释一样
+tabby.build.isJDKProcess              = true
+tabby.build.withAllJDK                = false
+tabby.build.excludeJDK                = false
+tabby.build.isJDKOnly                 = false
+
+# dealing fatjar
+tabby.build.checkFatJar               = true
+
+# 默认是应用语义分析的方式，这里改成true之后不进行语义分析，仅生成全量调用图
+tabby.build.isFullCallGraphCreate     = true
+
+# targets to analyse
+tabby.build.target                    = path/to/target
+# 有些情况需要某些依赖，但是又不想分析这些依赖，此时可以放到lib目录下
+tabby.build.libraries                 = path/to/lib
+
+# load to neo4j 是否开启图数据导入neo4j
+tabby.load.enable                     = false
+
+# debug
+tabby.debug.details                   = false
+tabby.debug.inner.details             = false
+```
+
+### old
 Tabby有以下几个参数配置：
 - --isJDKOnly 仅对当前运行的jre环境进行分析
 - --isJDKProcess 在处理目标jar文件时，同时添加当前jre环境进行分析，当前仅添加3个jar文件，如果需要分析全量的jdk依赖，则再添加--withAllJDK参数
