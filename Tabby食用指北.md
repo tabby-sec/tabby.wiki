@@ -18,8 +18,8 @@ Tabby实现了将Jar/War/Class文件转化为代码属性图的功能（类似co
 
 ## #3 基础使用方法
 
-### update
 1.1.1版本后采用配置文件的方式, 位于config/settings.properties
+
 ```
 # 是否开启图数据生成
 tabby.build.enable                    = true
@@ -54,55 +54,40 @@ java -Xmx6g -jar tabby.jar
 
 内存大小根据实际情况进行调整
 
-### old 已废弃
+### 特殊实际场景举例
 
-Tabby有以下几个参数配置：
-- --isJDKOnly 仅对当前运行的jre环境进行分析
-- --isJDKProcess 在处理目标jar文件时，同时添加当前jre环境进行分析，当前仅添加3个jar文件，如果需要分析全量的jdk依赖，则再添加--withAllJDK参数
-- --excludeJDK 对于分析不依赖当前jre环境的jar文件时，排除当前jre环境的依赖
-- --isSaveOnly 仅做cache数据导入Neo4j数据库的操作
-- --checkFatJar 针对类似springboot打包后的fatjar进行相应的classes/jar载入
+#1 仅生成 jdk 的代码属性图
 
-Java运行jar时的内存最大值配置，当前测试过的环境下6g可以完成4w多类的分析
-- -Xmx6g JVM配置最大内存6g
+```
+tabby.build.isJDKProcess              = false
+tabby.build.withAllJDK                = false
+tabby.build.excludeJDK                = false
+tabby.build.isJDKOnly                 = true
+```
 
-Tabby支持增量的方式进行分析，每次分析完，下一次出现同样的Jar包名将不重新分析。如果想重新分析，可以删除以下两个文件
-- rules/ignores.json
-- cache/graphdb.mv.db
+#2 生成图时加入部分 jdk 依赖
 
-举几个例子：
-#### 代码属性图生成
+```
+tabby.build.isJDKProcess              = true
+tabby.build.withAllJDK                = false
+tabby.build.excludeJDK                = false
+tabby.build.isJDKOnly                 = false
+```
 
-1. 对cases/jars目录下的所有jar包进行分析，同时分析过程中添加当前运行jre环境
-```bash
-java -Xmx6g -jar target/tabby-0.0.1-SNAPSHOT.jar cases/jars --isJDKProcess
-# 全量JDK依赖分析
-java -Xmx6g -jar target/tabby-0.0.1-SNAPSHOT.jar cases/jars --isJDKProcess --withAllJDK
-```
-2. 对cases/jars目录下的所有jar包进行分析，但不分析当前的jre环境
-```bash
-java -Xmx6g -jar target/tabby-0.0.1-SNAPSHOT.jar cases/jars
-```
-3. 对cases/jars目录下的所有jar包进行分析，并且不使用当前的jre环境。这种情况仅适用于分析其他版本的jre依赖，所以需要在当前目标目录下添加目标jre环境rt.jar和jce.jar文件
-```bash
-java -Xmx6g -jar target/tabby-0.0.1-SNAPSHOT.jar cases/jars --excludeJDK
-```
-3. 仅分析当前的jre环境
-```bash
-java -Xmx6g -jar target/tabby-0.0.1-SNAPSHOT.jar --isJDKOnly
-```
-4. 针对fatjar进行分析
+默认加入3个基础 jdk 依赖，如需加入所有 jdk 依赖，则置 `tabby.build.withAllJDK` 为 true
 
-```bash
-java -Xmx6g -jar target/tabby-0.0.1-SNAPSHOT.jar target.jar --checkFatJar
-# 连同JDK依赖进行分析
-java -Xmx6g -jar target/tabby-0.0.1-SNAPSHOT.jar target.jar --checkFatJar --isJDKProcess
+#3 生成图时选择特殊的 jdk 依赖
+
+有些情况，我们并不想使用当前运行的 jdk 版本的依赖，而想直接分析特定版本的 jdk 依赖。
+
 ```
-#### 代码属性图导入
-将当前生成的graphdb文件中的内容，导入到neo4j图数据库中
-```bash
-java -Xmx6g -jar target/tabby-0.0.1-SNAPSHOT.jar --isSaveOnly
+tabby.build.isJDKProcess              = false
+tabby.build.withAllJDK                = false
+tabby.build.excludeJDK                = true
+tabby.build.isJDKOnly                 = false
 ```
+并且在 target 目录放入指定要分析的 jdk 依赖即可。
+
 
 ## #4 使用案例分享
 
