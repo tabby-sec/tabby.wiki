@@ -49,12 +49,13 @@ tabby.debug.inner.details             = false
 ```
 运行方式
 ```bash
-java -Xmx6g tabby.jar
+java -Xmx6g -jar tabby.jar
 ```
 
 内存大小根据实际情况进行调整
 
 ### old 已废弃
+
 Tabby有以下几个参数配置：
 - --isJDKOnly 仅对当前运行的jre环境进行分析
 - --isJDKProcess 在处理目标jar文件时，同时添加当前jre环境进行分析，当前仅添加3个jar文件，如果需要分析全量的jdk依赖，则再添加--withAllJDK参数
