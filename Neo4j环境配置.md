@@ -41,7 +41,7 @@ dbms.security.procedures.unrestricted=jwt.security.*,apoc.*
 查询`CALL apoc.help('all')`
 ![check](https://github.com/wh1t3p1g/tabby/blob/master/doc/Xnip2021-01-19_18-05-41.jpg)
 
-## #6 图数据库优化
+## #6 图数据库索引配置
 
 为了加快导入/删除的速度，这里提前对节点进行索引建立
 ```
