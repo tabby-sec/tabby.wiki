@@ -1,14 +1,14 @@
-## #1 下载最新版Neo4j
+## #1 下载最新版 Neo4j
 
 可以从官网下载相应的包，[Download](https://neo4j.com/download/)
 
-也可以尝试使用docker，Neo4j官方提供相应的docker，但根据实际测试，在性能上没有上面那种好。
+也可以尝试使用 docker，Neo4j 官方提供相应的 docker，但根据实际测试，在性能上没有上面那种好。
 
-## #2 下载APOC插件
+## #2 下载 APOC 插件
 
-下载Neo4j的APOC插件[apoc-4.2.0.0-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.0/apoc-4.2.0.0-all.jar). 当前已测试4.2.0.0版本，其他版本未测。
+下载 Neo4j 的 APOC 插件[apoc-4.2.0.0-all.jar](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.2.0.0/apoc-4.2.0.0-all.jar)。
 
-## #3 新建Neo4j图数据库
+## #3 新建 Neo4j 图数据库
 
 新建图数据库并设置密码为password，请勿修改为其他密码！
 ![set database](https://github.com/wh1t3p1g/tabby/blob/master/doc/Xnip2021-01-19_17-51-42.jpg)
